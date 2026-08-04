@@ -30,9 +30,25 @@ export function AuthProvider({ children }: {children: React.ReactNode;}) {
 
   useEffect(() => {
     const token = getToken();
+    if (!token) {
+      setIsInitialising(false);
+      return;
+    }
+
     const stored = readStoredUser();
-    if (token && stored) setUser(stored);
-    setIsInitialising(false);
+    if (stored) setUser(stored);
+
+    authService.me()
+      .then((currentUser) => {
+        setUser(currentUser);
+        window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+      })
+      .catch(() => {
+        setToken(null);
+        window.localStorage.removeItem(USER_STORAGE_KEY);
+        setUser(null);
+      })
+      .finally(() => setIsInitialising(false));
   }, []);
 
   const logout = useCallback(() => {

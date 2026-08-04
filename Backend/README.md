@@ -7,7 +7,7 @@ NestJS + Prisma + PostgreSQL backend for the Dealport admin dashboard.
 ```bash
 npm install
 npm run prisma:generate
-npm run prisma:push
+ npm run prisma:deploy
 npm run prisma:seed
 npm run start:dev
 ```

@@ -63,8 +63,25 @@ export class ProductsService {
   }
 
   async update(id: string, input: UpdateProductDto) {
-    this.validateDiscount(input);
     try {
+      const existing = await this.prisma.product.findUnique({ where: { id } });
+      if (!existing) throw new NotFoundException(`Product ${id} was not found`);
+
+      this.validateDiscount({
+        price: input.price ?? existing.price.toNumber(),
+        discountedPrice:
+          input.discountedPrice === undefined
+            ? existing.discountedPrice?.toNumber() ?? null
+            : input.discountedPrice,
+        discountStart:
+          input.discountStart === undefined
+            ? existing.discountStart?.toISOString() ?? null
+            : input.discountStart,
+        discountEnd:
+          input.discountEnd === undefined
+            ? existing.discountEnd?.toISOString() ?? null
+            : input.discountEnd,
+      });
       const product = await this.prisma.product.update({
         where: { id },
         data: this.toData(input) as Prisma.ProductUncheckedUpdateInput,
@@ -92,11 +109,15 @@ export class ProductsService {
     return data;
   }
 
-  private validateDiscount(input: UpdateProductDto) {
+  private validateDiscount(input: Pick<UpdateProductDto, 'price' | 'discountedPrice' | 'discountStart' | 'discountEnd'>) {
     if (input.discountedPrice != null && input.price != null && input.discountedPrice > input.price) {
       throw new BadRequestException('Discounted price cannot exceed the product price');
     }
-    if (input.discountStart && input.discountEnd && input.discountEnd < input.discountStart) {
+    if (
+      input.discountStart &&
+      input.discountEnd &&
+      new Date(input.discountEnd).getTime() < new Date(input.discountStart).getTime()
+    ) {
       throw new BadRequestException('Discount end cannot be earlier than discount start');
     }
   }
