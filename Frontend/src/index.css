@@ -1,0 +1,86 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+}
+body {
+  background-color: #f7f9fa;
+  color: #023337;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body { overflow-x: clip; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.status-tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-inline: contain;
+}
+.status-tabs::-webkit-scrollbar { display: none; }
+
+@media (max-width: 767px) {
+  .status-tabs {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: .25rem;
+  }
+  .status-tabs > * { scroll-snap-align: start; }
+  .mobile-snap-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .mobile-snap-row > * { width: 100%; min-width: 0; }
+
+  .product-table { display: block; }
+  .product-table thead { display: none; }
+  .product-table tbody { display: grid; gap: .75rem; }
+  .product-table tr { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; padding: .9rem; border: 1px solid #edf1f1; border-radius: 14px; background: white; box-shadow: 0 3px 12px rgba(2,51,55,.04); }
+  .product-table td { display: block; border: 0 !important; padding: 0 !important; }
+  .product-table td:nth-child(1), .product-table td:nth-child(2), .product-table td:nth-child(4), .product-table td:nth-child(8), .product-table td:nth-child(9) { display: none; }
+  .product-table td:nth-child(3) { grid-column: 1 / -1; padding-right: 4.5rem !important; }
+  .product-table td:nth-child(5)::before, .product-table td:nth-child(6)::before { display: block; margin-bottom: .2rem; color: #7c7c7c; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .product-table td:nth-child(5)::before { content: 'Price'; }
+  .product-table td:nth-child(6)::before { content: 'Inventory'; }
+  .product-table td:nth-child(7) { grid-column: 1; }
+  .product-table td:nth-child(10) { position: absolute; right: .55rem; top: .55rem; }
+
+  .mobile-list-table { min-width: 0; display: block; }
+  .mobile-list-table thead { display: none; }
+  .mobile-list-table tbody { display: grid; gap: .5rem; }
+  .mobile-list-table tr { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: .75rem; border-radius: 12px; background: #f7f9fa; }
+  .mobile-list-table td { padding: 0 !important; }
+  .mobile-list-table td:first-child { display: none; }
+  .mobile-list-table td:nth-child(2) { font-weight: 700; }
+  .mobile-list-table td:nth-child(3) { grid-column: 1; grid-row: 2; font-size: .75rem; }
+  .mobile-list-table td:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .mobile-list-table td:last-child { grid-column: 2; grid-row: 1; }
+}
+*:focus-visible {
+  outline: 2px solid #6467f2;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* Thin, unobtrusive scrollbars inside data panels */
+.dp-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.dp-scroll::-webkit-scrollbar-thumb {
+  background: #dfe6e5;
+  border-radius: 999px;
+}
