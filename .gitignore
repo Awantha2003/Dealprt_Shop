@@ -1,0 +1,5 @@
+# Local repository metadata retained while consolidating the project.
+Frontend/.git.nested-backup/
+
+# Runtime logs
+*.log
